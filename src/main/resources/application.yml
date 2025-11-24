@@ -5,9 +5,33 @@ spring:
   application:
     name: discovery-service
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+logging:
+  level:
+    root: INFO
+    com.netflix.eureka: WARN
+    com.netflix.discovery: WARN
+
 eureka:
+  instance:
+    hostname: localhost
+    prefer-ip-address: false
   client:
     register-with-eureka: false
     fetch-registry: false
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
   server:
     enable-self-preservation: false
+    eviction-interval-timer-in-ms: 10000
+    response-cache-update-interval-ms: 30000
+    response-cache-auto-expiration-enabled: true
+    response-cache-expiration-in-seconds: 180
