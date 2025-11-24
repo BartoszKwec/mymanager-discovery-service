@@ -1,0 +1,46 @@
+server:
+  port: 8761
+  compression:
+    enabled: true
+    min-response-size: 1024
+
+spring:
+  application:
+    name: discovery-service
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+  metrics:
+    export:
+      simple:
+        enabled: true
+
+logging:
+  level:
+    root: WARN
+    com.netflix.eureka: ERROR
+    com.netflix.discovery: ERROR
+    pl.kwec: INFO
+
+eureka:
+  instance:
+    hostname: ${EUREKA_INSTANCE_HOSTNAME:discovery-service}
+    prefer-ip-address: false
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    serviceUrl:
+      defaultZone: http://${EUREKA_INSTANCE_HOSTNAME:discovery-service}:8761/eureka/
+  server:
+    enable-self-preservation: false
+    eviction-interval-timer-in-ms: 10000
+    response-cache-update-interval-ms: 30000
+    response-cache-auto-expiration-enabled: true
+    response-cache-expiration-in-seconds: 180
+    max-threads-for-peer-replication: 20
